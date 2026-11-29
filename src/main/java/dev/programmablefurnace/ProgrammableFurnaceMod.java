@@ -18,7 +18,6 @@ import dev.programmablefurnace.furnace.ProgrammableFurnaceBlockEntity;
 import dev.programmablefurnace.gametest.ModGameTests;
 import dev.programmablefurnace.item.ModItems;
 import dev.programmablefurnace.item.ModTabs;
-import dev.programmablefurnace.machine.MachineRegistry;
 import dev.programmablefurnace.network.BatchMovePacket;
 import dev.programmablefurnace.network.CompilePacket;
 import dev.programmablefurnace.network.FurnaceRunPacket;
@@ -33,7 +32,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -83,19 +81,11 @@ public final class ProgrammableFurnaceMod {
 
         NeoForge.EVENT_BUS.register(this);
 
-        modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerPayloads);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         // 燃料/布局/机器配置均在构造阶段由资源 JSON 加载（FuelConfig/GuiConfig/MachineConfigs）
-    }
-
-    /** 把机器方块物品也放进原版建造方块标签页。 */
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS) {
-            MachineRegistry.machines().forEach(h -> event.accept(h.item()));
-        }
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
